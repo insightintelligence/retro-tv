@@ -1,4 +1,4 @@
-# Retro TV
+# Insight Intelligence — AI Automation & Interactive Experiences
 
 ![Retro TV](https://fsu.creght.com/site/2121561300969459712/1796897730853__retro_tv_cover_main.jpg?w=1200&fmt=jpg)
 
@@ -34,3 +34,17 @@ import { RetroTV } from './RetroTV'
 ## License
 
 MIT © Talizen
+
+
+## AI Automation Products
+
+One-time purchase packages from Insight Intelligence:
+
+| Product | Price | Includes |
+|---|---:|---|
+| AI Workflow Starter | $99 | Basic business workflow automation |
+| Business Automation Pro | $299 | Multi-step workflows, integrations and notifications |
+| AI Agent System | $599 | Custom AI agent and business process automation |
+| Enterprise AI Automation | $1,500+ | Advanced custom automation solutions |
+
+*Final scope and pricing are confirmed after requirements review.*
