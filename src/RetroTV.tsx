@@ -1,4 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
+import { gsap } from 'gsap'
+import { ScrollTrigger } from 'gsap/ScrollTrigger'
 
 export type RetroTVChannel = {
   name: string
@@ -25,14 +27,10 @@ export type RetroTVProps = {
 export const DEFAULT_TV_IMAGE = 'https://fsu.creght.com/site/2130671569767239680/1796826672213__tv.jpg'
 
 export const DEFAULT_CHANNELS: RetroTVChannel[] = [
-  { name: 'Facet', kind: 'Spectral Glass SaaS Landing', tier: 'Free', desc: 'A real-time glass dispersion shader in the hero, four shapes and six palettes, no 3D models.', video: 'https://fsu.creght.com/site/2130671569767239680/1796826672901__ch1.mp4', poster: 'https://fsu.creght.com/site/2130671569767239680/1796826678945__ch1.jpg', preview: 'https://qfo8ayal0g3m.site.talizen.com/', motion: 'https://motion.talizen.com/templates/facet-spectral-glass-landing' },
-  { name: 'Annulo', kind: 'Particle Fox Landing', tier: 'Pro', desc: 'A 3D fox made of glowing particles leads one continuous scroll through the product.', video: 'https://fsu.creght.com/site/2130671569767239680/1796826673744__ch2.mp4', poster: 'https://fsu.creght.com/site/2130671569767239680/1796826679509__ch2.jpg', preview: 'https://qewxs69vwn0i.site.talizen.com/', motion: 'https://motion.talizen.com/templates/annulo-particle-fox-landing' },
-  { name: 'In Between', kind: '3D Bloom', tier: 'Pro', desc: 'A real-time flower buds, blooms and turns into another flower as you scroll.', video: 'https://fsu.creght.com/site/2130671569767239680/1796826674538__ch3.mp4', poster: 'https://fsu.creght.com/site/2130671569767239680/1796826680207__ch3.jpg', preview: 'https://qepyx7cy6e0y.site.talizen.com/', motion: 'https://motion.talizen.com/templates/in-between-botanical' },
-  { name: 'Stillwater', kind: 'Pool Hotel Landing', tier: 'Pro', desc: 'Live water caustics stay behind the whole page and change from dawn to night.', video: 'https://fsu.creght.com/site/2130671569767239680/1796826675165__ch4.mp4', poster: 'https://fsu.creght.com/site/2130671569767239680/1796826680680__ch4.jpg', preview: 'https://qe17vrecn8eq.site.talizen.com/', motion: 'https://motion.talizen.com/templates/stillwater-pool-hotel-landing' },
-  { name: 'Lattice', kind: 'Particle Morph AI Landing', tier: 'Pro', desc: '20,000 particles flow from a torus knot to a Lorenz attractor to a galaxy as you scroll.', video: 'https://fsu.creght.com/site/2130671569767239680/1796826675893__ch5.mp4', poster: 'https://fsu.creght.com/site/2130671569767239680/1796826681198__ch5.jpg', preview: 'https://qe083zm5is1u.site.talizen.com/', motion: 'https://motion.talizen.com/templates/lattice-particle-morph-landing' },
-  { name: 'Fennec', kind: '3D Video Wall Studio', tier: 'Pro', desc: 'Nineteen clips play on four perspective walls that fly in around the wordmark.', video: 'https://fsu.creght.com/site/2130671569767239680/1796826676734__ch6.mp4', poster: 'https://fsu.creght.com/site/2130671569767239680/1796826681812__ch6.jpg', preview: 'https://qficpqikcyaa.site.talizen.com/', motion: 'https://motion.talizen.com/templates/fennec-perspective-video-wall' },
-  { name: 'Maison Lune', kind: '3D Art Gallery', tier: 'Free', desc: 'Glide through a sunlit curved gallery and dolly into a private viewing room.', video: 'https://fsu.creght.com/site/2130671569767239680/1796826677509__ch7.mp4', poster: 'https://fsu.creght.com/site/2130671569767239680/1796826682369__ch7.jpg', preview: 'https://qgmqf63qlriq.site.talizen.com/', motion: 'https://motion.talizen.com/templates/maison-lune-gallery' },
-  { name: 'Horizon Arc', kind: 'Planet Light Footer', tier: 'Free', desc: 'A white-hot arc of light curves over a dark planet, with a pulse every few seconds.', video: 'https://fsu.creght.com/site/2130671569767239680/1796826678253__ch8.mp4', poster: 'https://fsu.creght.com/site/2130671569767239680/1796826682966__ch8.jpg', preview: 'https://motion.talizen.com/tools/horizon-arc', motion: 'https://motion.talizen.com/tools/horizon-arc' },
+  { name: 'Workflow Automation', kind: 'Connected business workflows', tier: 'Pro', desc: 'Automate repetitive operations across your business with connected workflows.', video: '', poster: '', preview: '#services', motion: '#services' },
+  { name: 'AI Agents', kind: 'Autonomous task systems', tier: 'Pro', desc: 'Deploy AI agents that understand tasks, use tools and move work forward.', video: '', poster: '', preview: '#agents', motion: '#agents' },
+  { name: 'n8n Solutions', kind: 'Visual workflow orchestration', tier: 'Pro', desc: 'Connect your apps, data and AI models with reliable n8n workflows.', video: '', poster: '', preview: '#n8n', motion: '#n8n' },
+  { name: 'Live Analytics', kind: 'Automation performance', tier: 'Pro', desc: 'Monitor workflow activity, execution health and business outcomes.', video: '', poster: '', preview: '#services', motion: '#services' },
 ]
 
 const SWITCH_MS = 480
@@ -138,10 +136,10 @@ function playHum(volume = 0.08) {
 }
 
 export function RetroTV({
-  eyebrow = 'INSIGHT INTELLIGENCE · AI AUTOMATION',
-  eyebrowHref = 'https://motion.talizen.com',
-  title = 'Intelligence that moves business forward.',
-  subtitle = 'Explore our interactive showcase and AI automation solutions.',
+  eyebrow = 'INSIGHT INTELLIGENCE',
+  eyebrowHref = '#home',
+  title = 'INSIGHT INTELLIGENCE',
+  subtitle = 'AI Automation • AI Agents • Workflow Automation • n8n Solutions',
   channels = DEFAULT_CHANNELS,
   tvImage = DEFAULT_TV_IMAGE,
   initialChannel = 0,
@@ -252,6 +250,21 @@ export function RetroTV({
     return () => window.removeEventListener('keydown', onKey)
   }, [])
 
+  useEffect(() => {
+    gsap.registerPlugin(ScrollTrigger)
+    const ctx = gsap.context(() => {
+      const intro = gsap.timeline({ defaults: { ease: 'power3.out' } })
+      intro.fromTo('.ii-eyebrow', { y: 18, opacity: 0 }, { y: 0, opacity: 1, duration: .7 })
+        .fromTo('.rtv-title', { y: 28, opacity: 0 }, { y: 0, opacity: 1, duration: .9 }, '-=.35')
+        .fromTo('.rtv-stage', { y: 34, opacity: 0, rotateX: 3 }, { y: 0, opacity: 1, rotateX: 0, duration: 1.1 }, '-=.4')
+      gsap.utils.toArray<HTMLElement>('.ii-reveal').forEach((el) => {
+        gsap.fromTo(el, { y: 42, opacity: 0 }, { y: 0, opacity: 1, duration: .9, ease: 'power2.out', scrollTrigger: { trigger: el, start: 'top 86%', once: true } })
+      })
+      gsap.to('.ai-core-wrap', { y: -5, duration: 2.4, yoyo: true, repeat: -1, ease: 'sine.inOut' })
+    })
+    return () => ctx.revert()
+  }, [])
+
   const knobDown = (e: React.PointerEvent) => {
     user()
     drag.current = { x: e.clientX, moved: false }
@@ -287,27 +300,40 @@ export function RetroTV({
   return (
     <main className="rtv-page">
       <style>{STYLES}</style>
-      <header className="rtv-header">
-        <a href={eyebrowHref} className="rtv-eyebrow">{eyebrow}</a>
+      <nav className="ii-nav"><a className="ii-wordmark" href="#home">INSIGHT <span>INTELLIGENCE</span></a><div className="ii-nav-links"><a href="#home">Home</a><a href="#services">Services</a><a href="#agents">AI Agents</a><a href="#n8n">n8n</a><a href="#pricing">Pricing</a><a href="#about">About</a><a href="#contact">Contact</a></div><a className="ii-nav-cta" href="#contact">Get Started <span>↗</span></a></nav>
+      <header className="rtv-header ii-hero" id="home">
+        <span className="ii-eyebrow"><i/> INTELLIGENCE, IN MOTION</span>
         <h1 className="rtv-title">{title}</h1>
         <p className="rtv-subtitle">{subtitle}</p>
+        <a className="ii-primary-button" href="#contact">Get Started <span>↗</span></a>
+        <div className="ii-hero-caption"><span>01 — INTELLIGENT SYSTEMS</span><span>DESIGNED TO MOVE BUSINESS FORWARD</span></div>
       </header>
 
       <section className="rtv-stage-wrap">
-        <div className="rtv-stage">
+        <div className="rtv-stage" onPointerMove={(e) => { const r=e.currentTarget.getBoundingClientRect(); e.currentTarget.style.setProperty('--mx', ((e.clientX-r.left)/r.width-.5).toFixed(3)); e.currentTarget.style.setProperty('--my', ((e.clientY-r.top)/r.height-.5).toFixed(3)); }} onPointerLeave={(e) => { e.currentTarget.style.setProperty('--mx','0'); e.currentTarget.style.setProperty('--my','0'); }}>
           <img src={tvImage} alt="A 1970s wooden television set on a sideboard" className="rtv-img" draggable={false} />
 
           <div className={`rtv-screen ${power ? 'rtv-is-on' : 'rtv-is-off'}`} aria-live="polite">
             {power && (
               <div className="rtv-screen-inner">
-                <video key={c.video} className="rtv-screen-video" src={c.video} poster={c.poster} autoPlay muted loop playsInline />
-                <canvas ref={noiseRef} className={`rtv-screen-noise ${switching ? 'rtv-on' : ''}`} aria-hidden="true" />
-                <div className="rtv-osd-ch">{chLabel}</div>
-                <div key={osd} className="rtv-osd-name">
-                  <span>{c.name}</span>
-                  <span style={{ opacity: 0.7 }}> · {c.tier}</span>
+                <div className="ai-os">
+                  <div className="ai-os-top"><span className="ai-live"><i /> SYSTEM ONLINE</span><span>INSIGHT INTELLIGENCE <b>·</b> CORE 01</span><span>08:42:16 UTC</span></div>
+                  <div className="ai-os-main">
+                    <div className="ai-os-left">
+                      <span className="ai-os-label">AUTONOMOUS OPERATIONS</span>
+                      <h3>AI COMMAND<br/><em>CENTER</em></h3>
+                      <p>Orchestrating intelligent workflows in real time.</p>
+                      <div className="ai-core-wrap"><div className="ai-core-ring ring-a"/><div className="ai-core-ring ring-b"/><div className="ai-core-ring ring-c"/><div className="ai-core"><span>AI</span><small>CORE</small></div><i className="ai-orbit-dot dot-a"/><i className="ai-orbit-dot dot-b"/><i className="ai-orbit-dot dot-c"/></div>
+                    </div>
+                    <div className="ai-os-right">
+                      <div className="ai-panel ai-metric-panel"><div className="ai-panel-head"><span>LIVE AUTOMATION</span><b>● ACTIVE</b></div><div className="ai-metrics"><div><strong>1,284</strong><small>Tasks processed</small></div><div><strong>98.6%</strong><small>Success rate</small></div></div><div className="ai-chart"><svg viewBox="0 0 300 62" preserveAspectRatio="none"><defs><linearGradient id="aiLine" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stopColor="#22d3ee" stopOpacity=".42"/><stop offset="1" stopColor="#22d3ee" stopOpacity="0"/></linearGradient></defs><path d="M0 49 C22 45 24 30 48 35 S77 45 98 24 S130 36 150 19 S183 31 202 14 S239 26 258 8 S281 14 300 4 V62 H0Z" fill="url(#aiLine)"/><path d="M0 49 C22 45 24 30 48 35 S77 45 98 24 S130 36 150 19 S183 31 202 14 S239 26 258 8 S281 14 300 4" fill="none" stroke="#22d3ee" strokeWidth="2"/></svg></div></div>
+                      <div className="ai-panel ai-flow-panel"><div className="ai-panel-head"><span>WORKFLOW ACTIVITY</span><span>REAL TIME ↗</span></div><div className="ai-flow"><span className="ai-flow-node">TRIGGER</span><i/><span className="ai-flow-node">AI AGENT</span><i/><span className="ai-flow-node">ACTION</span></div><div className="ai-flow-foot"><span>Lead qualification</span><b>COMPLETED</b></div></div>
+                      <div className="ai-panel ai-network-panel"><div className="ai-panel-head"><span>NEURAL NETWORK</span><span>CONNECTED</span></div><div className="ai-network"><i/><i/><i/><i/><i/><i/><i/><i/><svg viewBox="0 0 240 54"><path d="M10 26 L52 8 L93 40 L133 12 L177 40 L226 15 M10 26 L93 40 L177 40 M52 8 L133 12 L226 15" fill="none" stroke="#3b82f6" strokeWidth="1" opacity=".7"/></svg></div></div>
+                    </div>
+                  </div>
+                  <div className="ai-os-footer"><span>ENCRYPTED PIPELINE <b>●</b></span><span>AGENTS 08 <b>·</b> WORKFLOWS 24 <b>·</b> NODES 136</span><span>ALL SYSTEMS NOMINAL</span></div>
                 </div>
-                {muted && <div className="rtv-osd-mute">MUTE</div>}
+                <canvas ref={noiseRef} className={`rtv-screen-noise ${switching ? 'rtv-on' : ''}`} aria-hidden="true" />
               </div>
             )}
             <div className="rtv-screen-glass" aria-hidden="true" />
@@ -345,43 +371,10 @@ export function RetroTV({
         </div>
       </section>
 
-      <section className="rtv-details">
-        <div className="rtv-info">
-          <div className="rtv-info-copy">
-            <div className="rtv-info-meta">
-              <span className="rtv-mono rtv-info-ch">{chLabel}</span>
-              <span className={`rtv-tier ${c.tier === 'Pro' ? 'rtv-tier-pro' : 'rtv-tier-free'}`}>{c.tier}</span>
-            </div>
-            <h2 className="rtv-info-title">
-              {c.name} <span className="rtv-info-kind">— {c.kind}</span>
-            </h2>
-            <p className="rtv-info-desc">{c.desc}</p>
-          </div>
-          <div className="rtv-actions">
-            <a href={c.preview} target="_blank" rel="noreferrer" className="rtv-btn-primary">Live preview ↗</a>
-            <a href={c.motion} target="_blank" rel="noreferrer" className="rtv-btn-secondary">View on Motion</a>
-          </div>
-        </div>
-
-        <div className="rtv-chips">
-          {list.map((x, i) => (
-            <button
-              key={x.name}
-              type="button"
-              onClick={() => { user(); if (!power) togglePower(); tune(i) }}
-              className={`rtv-chip ${i === ch ? 'rtv-active' : ''}`}
-              aria-label={`Channel ${i + 1}: ${x.name}`}
-            >
-              <img src={x.poster} alt="" className="rtv-chip-img" loading="lazy" />
-              <span className="rtv-mono rtv-chip-label">{String(i + 1).padStart(2, '0')} {x.name}</span>
-            </button>
-          ))}
-        </div>
-
-        <p className="rtv-help">
-          Click or drag the channel knob · ← → or 1–{count} on the keyboard · volume knob mutes · red button powers off
-        </p>
-      </section>
+      <section className="ii-intro ii-reveal" id="about"><div className="ii-section-kicker">01 / WHAT WE DO</div><div className="ii-intro-grid"><h2>Make your business<br/><em>work smarter.</em></h2><p>We design intelligent automation systems that connect your tools, streamline operations and give your team more room to focus on meaningful work.</p></div></section>
+      <section className="ii-services ii-reveal" id="services"><div className="ii-section-top"><div><div className="ii-section-kicker">02 / CAPABILITIES</div><h2>Systems built for<br/><em>what comes next.</em></h2></div><p>From one focused workflow to an interconnected AI operating layer.</p></div><div className="ii-service-grid"><article><span>01</span><div className="ii-service-icon">⌘</div><h3>Workflow Automation</h3><p>Connect apps, remove manual steps and orchestrate business processes end to end.</p><a href="#contact">Explore service ↗</a></article><article id="agents"><span>02</span><div className="ii-service-icon">◎</div><h3>AI Agents</h3><p>Purpose-built agents that reason, retrieve information and take action with guardrails.</p><a href="#contact">Explore service ↗</a></article><article id="n8n"><span>03</span><div className="ii-service-icon">⌁</div><h3>n8n Solutions</h3><p>Flexible n8n workflows, integrations and AI-powered automations tailored to your stack.</p><a href="#contact">Explore service ↗</a></article></div></section>
+      <section className="ii-pricing ii-reveal" id="pricing"><div className="ii-section-kicker">03 / START WITH THE RIGHT SYSTEM</div><div className="ii-pricing-head"><h2>Automation that<br/><em>scales with you.</em></h2><p>Clear starting points. Thoughtful implementation. Scope confirmed before work begins.</p></div><div className="ii-price-grid"><article><span>01 / STARTER</span><h3>AI Workflow Starter</h3><p>One focused workflow to remove a repetitive business task.</p><strong>$99</strong><small>one-time · starting price</small></article><article className="ii-price-featured"><span>02 / GROWTH</span><h3>Business Automation Pro</h3><p>Multi-step workflows, integrations and automated notifications.</p><strong>$299</strong><small>one-time · starting price</small></article><article><span>03 / INTELLIGENCE</span><h3>AI Agent System</h3><p>A custom AI agent connected to your business tools and processes.</p><strong>$599</strong><small>one-time · starting price</small></article><article><span>04 / ENTERPRISE</span><h3>Enterprise AI Automation</h3><p>Advanced automation architecture for complex business operations.</p><strong>$1,500+</strong><small>custom scope · one-time</small></article></div></section>
+      <section className="ii-contact ii-reveal" id="contact"><div className="ii-section-kicker">04 / LET'S BUILD WHAT'S NEXT</div><h2>Turn complexity<br/><em>into clarity.</em></h2><p>Tell us what slows your business down. We'll help map the right intelligent system.</p><a className="ii-primary-button" href="mailto:hello@insightintelligence.online">Get Started <span>↗</span></a><div className="ii-contact-foot"><span>INSIGHT INTELLIGENCE</span><span>AI AUTOMATION · AI AGENTS · n8n</span></div></section>
 
       <section className="ii-products" aria-labelledby="ii-products-title">
         <div className="ii-products-heading">
@@ -751,4 +744,41 @@ const STYLES = `
 @media (prefers-reduced-motion: reduce) {
   .rtv-screen-inner, .rtv-screen-inner::after, .rtv-knob-hint { animation: none; }
 }
+
+:root{color-scheme:dark;scroll-behavior:smooth}
+.rtv-page{background:#050816;color:#f8fafc;overflow:hidden;background-image:radial-gradient(ellipse at 50% 28%,rgba(59,130,246,.16),transparent 42%),radial-gradient(ellipse at 85% 72%,rgba(34,211,238,.07),transparent 35%)}
+.rtv-header{padding-top:78px}
+.ii-nav{position:sticky;top:0;z-index:30;display:flex;align-items:center;justify-content:space-between;gap:24px;padding:18px max(24px,calc((100vw - 1200px)/2));background:rgba(5,8,22,.78);border-bottom:1px solid rgba(148,163,184,.12);backdrop-filter:blur(18px)}
+.ii-wordmark{color:#f8fafc;text-decoration:none;font-size:12px;font-weight:800;letter-spacing:.16em;white-space:nowrap}.ii-wordmark span{color:#22d3ee}
+.ii-nav-links{display:flex;align-items:center;gap:clamp(12px,2vw,28px)}.ii-nav-links a{color:#94a3b8;text-decoration:none;font-size:12px;transition:color .2s}.ii-nav-links a:hover{color:#22d3ee}
+.ii-nav-cta{color:#f8fafc;text-decoration:none;border:1px solid rgba(59,130,246,.55);padding:10px 15px;border-radius:999px;font-size:12px;white-space:nowrap}.ii-nav-cta span,.ii-primary-button span{color:#22d3ee;margin-left:8px}
+.ii-hero{position:relative;padding-top:100px;padding-bottom:0;max-width:1080px}.ii-eyebrow,.ii-section-kicker{color:#22d3ee;font:600 10px Inter,sans-serif;letter-spacing:.24em}.ii-eyebrow{display:inline-flex;align-items:center;gap:10px}.ii-eyebrow i,.ai-live i{width:6px;height:6px;border-radius:50%;background:#22d3ee;box-shadow:0 0 12px #22d3ee}
+.rtv-title{font:600 clamp(42px,7vw,82px)/.98 Inter,sans-serif;letter-spacing:-.065em;color:#f8fafc}.rtv-subtitle{max-width:720px;color:#94a3b8;font-size:14px;letter-spacing:.01em}
+.ii-primary-button{display:inline-flex;align-items:center;margin-top:26px;padding:14px 22px;border-radius:999px;background:linear-gradient(110deg,#2563eb,#0891b2);color:white;text-decoration:none;font-size:13px;font-weight:700;box-shadow:0 10px 36px rgba(37,99,235,.22);transition:transform .25s,box-shadow .25s}.ii-primary-button:hover{transform:translateY(-3px);box-shadow:0 14px 44px rgba(34,211,238,.28)}
+.ii-hero-caption{display:flex;justify-content:space-between;margin:84px 0 0;padding:14px 2px;border-top:1px solid rgba(148,163,184,.15);color:#64748b;font:10px Inter,sans-serif;letter-spacing:.14em}
+.rtv-stage-wrap{max-width:1120px;margin:30px auto 0}.rtv-stage{transform:perspective(1200px) rotateY(calc(var(--mx,0)*-1.8deg)) rotateX(calc(var(--my,0)*1.4deg));transition:transform .25s ease-out;filter:drop-shadow(0 35px 70px rgba(0,0,0,.4))}
+.rtv-stage::after{background:linear-gradient(90deg,#050816 0%,transparent 9%,transparent 91%,#050816 100%),linear-gradient(180deg,#050816 0%,transparent 10%,transparent 86%,#050816 100%)}
+.rtv-screen-inner{background:#050816}.rtv-screen-video{display:none}.rtv-screen-inner::after{background:repeating-linear-gradient(0deg,rgba(0,0,0,.18) 0 1px,transparent 1px 4px),radial-gradient(120% 120% at 50% 50%,transparent 55%,rgba(0,0,0,.38) 100%);animation:rtv-flicker .2s steps(2) infinite}
+.rtv-screen-glass{background:linear-gradient(160deg,rgba(255,255,255,.08),transparent 42%);box-shadow:inset 0 0 2.5cqi rgba(0,0,0,.4),inset 0 0 0 .4cqi rgba(34,211,238,.08)}
+.rtv-knob-hint{display:none}.rtv-knob:focus-visible{outline-color:#22d3ee}
+.ai-os{position:absolute;inset:0;padding:3.5% 4%;display:flex;flex-direction:column;gap:5%;overflow:hidden;background:radial-gradient(ellipse at 27% 48%,rgba(37,99,235,.18),transparent 38%),linear-gradient(135deg,#07152d,#071020 58%,#06182a);color:#e2f7ff;font-family:Inter,sans-serif}
+.ai-os-top,.ai-os-footer{display:flex;justify-content:space-between;align-items:center;gap:8px;color:#7f9bb8;font-size:clamp(4px,.68cqi,9px);letter-spacing:.12em;white-space:nowrap}.ai-os-top b,.ai-os-footer b{color:#22d3ee}.ai-live{display:flex;align-items:center;gap:6px;color:#8eeaff}.ai-live i{width:5px;height:5px}
+.ai-os-main{display:grid;grid-template-columns:38% 62%;gap:3%;flex:1;min-height:0}.ai-os-left{position:relative;display:flex;flex-direction:column;min-width:0}.ai-os-label{font-size:clamp(4px,.65cqi,8px);letter-spacing:.16em;color:#4ba9da}.ai-os-left h3{font-size:clamp(12px,2.25cqi,28px);line-height:.98;letter-spacing:-.05em;margin:7% 0 3%;font-weight:600}.ai-os-left h3 em{font-style:normal;color:#22d3ee}.ai-os-left p{font-size:clamp(4px,.65cqi,8px);color:#7894b5;line-height:1.4;margin:0;max-width:90%}
+.ai-core-wrap{position:absolute;width:66%;aspect-ratio:1;left:12%;bottom:0;display:grid;place-items:center}.ai-core{width:34%;aspect-ratio:1;border-radius:50%;display:grid;place-content:center;text-align:center;background:radial-gradient(circle at 35% 30%,#b8f5ff,#1688d7 25%,#0b2b61 58%,#06172f 74%);box-shadow:0 0 18px #1688d7,0 0 40px rgba(34,211,238,.42),inset 0 0 18px rgba(255,255,255,.45);z-index:2}.ai-core span{font-size:clamp(8px,1.4cqi,17px);font-weight:800;color:white}.ai-core small{font-size:clamp(4px,.45cqi,6px);letter-spacing:.2em;color:#b5f3ff}
+.ai-core-ring{position:absolute;border:1px solid rgba(34,211,238,.52);border-radius:50%;inset:9%;box-shadow:0 0 10px rgba(34,211,238,.1)}.ring-a{transform:rotateX(65deg);animation:orbitA 7s linear infinite}.ring-b{inset:18%;transform:rotateY(66deg) rotateX(20deg);border-color:rgba(59,130,246,.75);animation:orbitB 5s linear infinite}.ring-c{inset:2%;transform:rotateX(72deg) rotateZ(55deg);border-style:dashed;animation:orbitA 12s linear infinite reverse}
+.ai-orbit-dot{position:absolute;width:5px;height:5px;border-radius:50%;background:#67e8f9;box-shadow:0 0 9px #22d3ee}.dot-a{top:12%;left:18%}.dot-b{right:10%;top:42%}.dot-c{bottom:10%;left:45%}
+.ai-os-right{display:flex;flex-direction:column;gap:3%;min-width:0}.ai-panel{border:1px solid rgba(71,153,210,.28);border-radius:6px;background:linear-gradient(145deg,rgba(17,49,83,.7),rgba(5,19,39,.78));padding:3.5%;min-height:0;box-shadow:inset 0 1px rgba(255,255,255,.035)}.ai-panel-head{display:flex;justify-content:space-between;gap:5px;color:#8cb2d1;font-size:clamp(4px,.58cqi,7px);letter-spacing:.1em}.ai-panel-head b{color:#4adeb5;font-size:clamp(4px,.52cqi,6px)}
+.ai-metrics{display:flex;gap:12%;margin:4% 0 0}.ai-metrics div{display:flex;flex-direction:column;gap:2px}.ai-metrics strong{font-size:clamp(9px,1.4cqi,17px);letter-spacing:-.04em;color:#e7faff}.ai-metrics small{font-size:clamp(4px,.52cqi,6px);color:#7194b5}.ai-chart{height:22%;min-height:14px;margin-top:2%}.ai-chart svg{width:100%;height:100%;overflow:visible}
+.ai-flow{display:flex;align-items:center;justify-content:space-between;margin:5% 0 3%;gap:2%}.ai-flow-node{padding:4px 6px;border:1px solid rgba(34,211,238,.36);border-radius:3px;color:#b9efff;font-size:clamp(4px,.52cqi,6px);white-space:nowrap;background:rgba(34,211,238,.07)}.ai-flow>i{height:1px;flex:1;background:linear-gradient(90deg,#3b82f6,#22d3ee);position:relative}.ai-flow>i:after{content:"";position:absolute;right:0;top:-2px;border:3px solid transparent;border-left-color:#22d3ee}.ai-flow-foot{display:flex;justify-content:space-between;font-size:clamp(4px,.52cqi,6px);color:#7894b5}.ai-flow-foot b{color:#4adeb5;font-size:clamp(4px,.5cqi,6px)}
+.ai-network{position:relative;height:35px;margin-top:3%;display:flex;justify-content:space-around;align-items:center}.ai-network svg{position:absolute;inset:0;width:100%;height:100%}.ai-network i{width:5px;height:5px;border-radius:50%;background:#22d3ee;box-shadow:0 0 8px #22d3ee;z-index:1;animation:nodePulse 2s ease-in-out infinite alternate}.ai-network i:nth-child(even){background:#60a5fa;animation-delay:.5s}
+.ai-os-footer{border-top:1px solid rgba(71,153,210,.2);padding-top:2%;font-size:clamp(3px,.48cqi,6px)}
+@keyframes orbitA{to{transform:rotateX(65deg) rotateZ(360deg)}}@keyframes orbitB{to{transform:rotateY(66deg) rotateX(20deg) rotateZ(-360deg)}}@keyframes nodePulse{to{opacity:.35;transform:scale(.65)}}
+.ii-intro,.ii-services,.ii-pricing,.ii-contact{max-width:1120px;margin:0 auto;padding:110px 28px}.ii-intro-grid,.ii-section-top,.ii-pricing-head{display:grid;grid-template-columns:1.2fr .8fr;gap:8%;align-items:end;margin-top:22px}.ii-intro h2,.ii-section-top h2,.ii-pricing-head h2,.ii-contact h2{font-size:clamp(36px,5.4vw,64px);line-height:1.02;letter-spacing:-.06em;font-weight:500;margin:0}.ii-intro h2 em,.ii-section-top h2 em,.ii-pricing-head h2 em,.ii-contact h2 em{font-style:normal;color:#22d3ee}.ii-intro-grid p,.ii-section-top>p,.ii-pricing-head>p,.ii-contact>p{color:#94a3b8;line-height:1.8;font-size:14px;max-width:440px;margin:0 0 5px}
+.ii-service-grid,.ii-price-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:48px}.ii-service-grid article,.ii-price-grid article{position:relative;padding:26px;border:1px solid rgba(148,163,184,.16);border-radius:16px;background:linear-gradient(145deg,rgba(15,23,42,.86),rgba(8,15,32,.7));transition:transform .3s,border-color .3s}.ii-service-grid article:hover,.ii-price-grid article:hover{transform:translateY(-5px);border-color:rgba(34,211,238,.45)}.ii-service-grid article>span,.ii-price-grid article>span{color:#22d3ee;font-size:10px;letter-spacing:.18em}.ii-service-icon{display:grid;place-items:center;width:46px;height:46px;margin:28px 0 20px;border:1px solid rgba(34,211,238,.35);border-radius:13px;color:#67e8f9;font-size:24px;background:rgba(34,211,238,.07)}.ii-service-grid h3,.ii-price-grid h3{font-size:20px;font-weight:500;margin:0 0 10px}.ii-service-grid p,.ii-price-grid p{color:#94a3b8;font-size:13px;line-height:1.7;min-height:66px}.ii-service-grid a{display:inline-block;margin-top:15px;color:#67e8f9;text-decoration:none;font-size:12px}
+.ii-pricing{padding-top:80px}.ii-pricing-head{margin-top:22px}.ii-price-grid{grid-template-columns:repeat(4,1fr)}.ii-price-grid article{padding:22px}.ii-price-grid article h3{margin-top:28px;min-height:48px}.ii-price-grid article p{min-height:90px}.ii-price-grid article strong{display:block;font-size:32px;letter-spacing:-.05em;margin-top:22px}.ii-price-grid article small{color:#64748b;font-size:10px}.ii-price-featured{border-color:rgba(34,211,238,.55)!important;background:linear-gradient(145deg,rgba(14,116,144,.2),rgba(15,23,42,.9))!important}
+.ii-contact{max-width:none;text-align:center;padding:120px 24px 34px;background:radial-gradient(ellipse at 50% 50%,rgba(37,99,235,.15),transparent 55%);border-top:1px solid rgba(148,163,184,.12)}.ii-contact h2{margin:22px 0}.ii-contact>p{margin:0 auto}.ii-contact .ii-primary-button{margin:26px auto 80px}.ii-contact-foot{max-width:1120px;margin:0 auto;padding-top:18px;border-top:1px solid rgba(148,163,184,.15);display:flex;justify-content:space-between;color:#64748b;font-size:10px;letter-spacing:.14em}
+@media(max-width:850px){.ii-nav-links{gap:10px}.ii-nav-links a{font-size:10px}.ii-nav{padding:14px 18px}.ii-price-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:620px){.ii-nav{flex-wrap:wrap;justify-content:center}.ii-wordmark{margin-right:auto}.ii-nav-links{order:3;width:100%;overflow:auto;justify-content:flex-start;padding:8px 0 2px}.ii-nav-cta{margin-left:auto}.rtv-header{padding-top:58px}.ii-hero-caption{margin-top:56px;font-size:8px}.rtv-stage-wrap{margin-top:20px;padding:0 4px}.ii-intro,.ii-services,.ii-pricing{padding:76px 22px}.ii-intro-grid,.ii-section-top,.ii-pricing-head{grid-template-columns:1fr;gap:22px}.ii-service-grid{grid-template-columns:1fr}.ii-service-grid p{min-height:0}.ii-price-grid{grid-template-columns:1fr}.ii-price-grid article h3,.ii-price-grid article p{min-height:0}.ii-contact{padding-top:80px}.ii-contact-foot{font-size:8px;gap:12px}.ai-os{padding:3%}.ai-os-top,.ai-os-footer{font-size:4px}.ai-os-main{grid-template-columns:36% 64%;gap:2%}.ai-panel{padding:2.5%}.ai-core-wrap{width:78%;left:6%}}
+@media(prefers-reduced-motion:reduce){:root{scroll-behavior:auto}.rtv-stage{transition:none}.ai-core-ring,.ai-orbit-dot,.ai-network i{animation:none!important}}
+
 `
