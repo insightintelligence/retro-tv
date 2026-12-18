@@ -307,7 +307,6 @@ export function RetroTV({
         <p className="rtv-subtitle">{subtitle}</p>
         <a className="ii-primary-button" href="#contact">Get Started <span>↗</span></a>
         <div className="ii-hero-caption"><span>01 — INTELLIGENT SYSTEMS</span><span>DESIGNED TO MOVE BUSINESS FORWARD</span></div>
-      </header>
 
       <section className="rtv-stage-wrap">
         <div className="rtv-stage" onPointerMove={(e) => { const r=e.currentTarget.getBoundingClientRect(); e.currentTarget.style.setProperty('--mx', ((e.clientX-r.left)/r.width-.5).toFixed(3)); e.currentTarget.style.setProperty('--my', ((e.clientY-r.top)/r.height-.5).toFixed(3)); }} onPointerLeave={(e) => { e.currentTarget.style.setProperty('--mx','0'); e.currentTarget.style.setProperty('--my','0'); }}>
@@ -315,24 +314,8 @@ export function RetroTV({
 
           <div className={`rtv-screen ${power ? 'rtv-is-on' : 'rtv-is-off'}`} aria-live="polite">
             {power && (
-              <div className="rtv-screen-inner">
-                <div className="ai-os">
-                  <div className="ai-os-top"><span className="ai-live"><i /> SYSTEM ONLINE</span><span>INSIGHT INTELLIGENCE <b>·</b> CORE 01</span><span>08:42:16 UTC</span></div>
-                  <div className="ai-os-main">
-                    <div className="ai-os-left">
-                      <span className="ai-os-label">AUTONOMOUS OPERATIONS</span>
-                      <h3>AI COMMAND<br/><em>CENTER</em></h3>
-                      <p>Orchestrating intelligent workflows in real time.</p>
-                      <div className="ai-core-wrap"><div className="ai-core-ring ring-a"/><div className="ai-core-ring ring-b"/><div className="ai-core-ring ring-c"/><div className="ai-core"><span>AI</span><small>CORE</small></div><i className="ai-orbit-dot dot-a"/><i className="ai-orbit-dot dot-b"/><i className="ai-orbit-dot dot-c"/></div>
-                    </div>
-                    <div className="ai-os-right">
-                      <div className="ai-panel ai-metric-panel"><div className="ai-panel-head"><span>LIVE AUTOMATION</span><b>● ACTIVE</b></div><div className="ai-metrics"><div><strong>1,284</strong><small>Tasks processed</small></div><div><strong>98.6%</strong><small>Success rate</small></div></div><div className="ai-chart"><svg viewBox="0 0 300 62" preserveAspectRatio="none"><defs><linearGradient id="aiLine" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stopColor="#22d3ee" stopOpacity=".42"/><stop offset="1" stopColor="#22d3ee" stopOpacity="0"/></linearGradient></defs><path d="M0 49 C22 45 24 30 48 35 S77 45 98 24 S130 36 150 19 S183 31 202 14 S239 26 258 8 S281 14 300 4 V62 H0Z" fill="url(#aiLine)"/><path d="M0 49 C22 45 24 30 48 35 S77 45 98 24 S130 36 150 19 S183 31 202 14 S239 26 258 8 S281 14 300 4" fill="none" stroke="#22d3ee" strokeWidth="2"/></svg></div></div>
-                      <div className="ai-panel ai-flow-panel"><div className="ai-panel-head"><span>WORKFLOW ACTIVITY</span><span>REAL TIME ↗</span></div><div className="ai-flow"><span className="ai-flow-node">TRIGGER</span><i/><span className="ai-flow-node">AI AGENT</span><i/><span className="ai-flow-node">ACTION</span></div><div className="ai-flow-foot"><span>Lead qualification</span><b>COMPLETED</b></div></div>
-                      <div className="ai-panel ai-network-panel"><div className="ai-panel-head"><span>NEURAL NETWORK</span><span>CONNECTED</span></div><div className="ai-network"><i/><i/><i/><i/><i/><i/><i/><i/><svg viewBox="0 0 240 54"><path d="M10 26 L52 8 L93 40 L133 12 L177 40 L226 15 M10 26 L93 40 L177 40 M52 8 L133 12 L226 15" fill="none" stroke="#3b82f6" strokeWidth="1" opacity=".7"/></svg></div></div>
-                    </div>
-                  </div>
-                  <div className="ai-os-footer"><span>ENCRYPTED PIPELINE <b>●</b></span><span>AGENTS 08 <b>·</b> WORKFLOWS 24 <b>·</b> NODES 136</span><span>ALL SYSTEMS NOMINAL</span></div>
-                </div>
+              <div className="rtv-screen-inner rtv-original-screen">
+                <div className="rtv-original-title">INSIGHT<br/>INTELLIGENCE</div>
                 <canvas ref={noiseRef} className={`rtv-screen-noise ${switching ? 'rtv-on' : ''}`} aria-hidden="true" />
               </div>
             )}
@@ -370,6 +353,8 @@ export function RetroTV({
           <div className="rtv-knob-hint" aria-hidden="true">turn me</div>
         </div>
       </section>
+
+      </header>
 
       <section className="ii-intro ii-reveal" id="about"><div className="ii-section-kicker">01 / WHAT WE DO</div><div className="ii-intro-grid"><h2>Make your business<br/><em>work smarter.</em></h2><p>We design intelligent automation systems that connect your tools, streamline operations and give your team more room to focus on meaningful work.</p></div></section>
       <section className="ii-services ii-reveal" id="services"><div className="ii-section-top"><div><div className="ii-section-kicker">02 / CAPABILITIES</div><h2>Systems built for<br/><em>what comes next.</em></h2></div><p>From one focused workflow to an interconnected AI operating layer.</p></div><div className="ii-service-grid"><article><span>01</span><div className="ii-service-icon">⌘</div><h3>Workflow Automation</h3><p>Connect apps, remove manual steps and orchestrate business processes end to end.</p><a href="#contact">Explore service ↗</a></article><article id="agents"><span>02</span><div className="ii-service-icon">◎</div><h3>AI Agents</h3><p>Purpose-built agents that reason, retrieve information and take action with guardrails.</p><a href="#contact">Explore service ↗</a></article><article id="n8n"><span>03</span><div className="ii-service-icon">⌁</div><h3>n8n Solutions</h3><p>Flexible n8n workflows, integrations and AI-powered automations tailored to your stack.</p><a href="#contact">Explore service ↗</a></article></div></section>
@@ -780,5 +765,30 @@ const STYLES = `
 @media(max-width:850px){.ii-nav-links{gap:10px}.ii-nav-links a{font-size:10px}.ii-nav{padding:14px 18px}.ii-price-grid{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:620px){.ii-nav{flex-wrap:wrap;justify-content:center}.ii-wordmark{margin-right:auto}.ii-nav-links{order:3;width:100%;overflow:auto;justify-content:flex-start;padding:8px 0 2px}.ii-nav-cta{margin-left:auto}.rtv-header{padding-top:58px}.ii-hero-caption{margin-top:56px;font-size:8px}.rtv-stage-wrap{margin-top:20px;padding:0 4px}.ii-intro,.ii-services,.ii-pricing{padding:76px 22px}.ii-intro-grid,.ii-section-top,.ii-pricing-head{grid-template-columns:1fr;gap:22px}.ii-service-grid{grid-template-columns:1fr}.ii-service-grid p{min-height:0}.ii-price-grid{grid-template-columns:1fr}.ii-price-grid article h3,.ii-price-grid article p{min-height:0}.ii-contact{padding-top:80px}.ii-contact-foot{font-size:8px;gap:12px}.ai-os{padding:3%}.ai-os-top,.ai-os-footer{font-size:4px}.ai-os-main{grid-template-columns:36% 64%;gap:2%}.ai-panel{padding:2.5%}.ai-core-wrap{width:78%;left:6%}}
 @media(prefers-reduced-motion:reduce){:root{scroll-behavior:auto}.rtv-stage{transition:none}.ai-core-ring,.ai-orbit-dot,.ai-network i{animation:none!important}}
+
+
+/* Full-viewport original Retro TV hero: preserve the supplied TV artwork and its globe. */
+.ii-nav{position:relative}
+.ii-hero{height:calc(100svh - 66px);min-height:620px;max-width:none;box-sizing:border-box;padding:clamp(18px,3vh,34px) 24px 12px;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;overflow:hidden}
+.ii-hero .rtv-title{margin:9px 0 0;font-size:clamp(32px,5vw,64px)}
+.ii-hero .rtv-subtitle{margin-top:8px}
+.ii-hero .ii-primary-button{margin-top:12px}
+.ii-hero .ii-hero-caption{display:none}
+.ii-hero .rtv-stage-wrap{width:min(100%,1280px);max-width:1280px;flex:1;min-height:0;margin:8px auto 0;padding:0;display:flex;align-items:center;justify-content:center}
+.ii-hero .rtv-stage{width:100%;max-height:100%;aspect-ratio:1200/896}
+.rtv-original-screen{background:transparent!important;overflow:hidden}
+.rtv-original-title{position:absolute;left:5%;top:28%;width:43%;height:44%;display:flex;align-items:center;justify-content:center;padding:2%;box-sizing:border-box;background:linear-gradient(90deg,rgba(2,5,12,.98),rgba(2,5,12,.94) 84%,rgba(2,5,12,0));color:#f8fafc;font:700 clamp(8px,2.3cqi,28px)/1.08 Inter,sans-serif;letter-spacing:-.045em;text-shadow:0 0 18px rgba(34,211,238,.28);z-index:1}
+.rtv-original-screen .rtv-screen-noise{z-index:2;pointer-events:none}
+.rtv-original-screen::after{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(0,0,0,.16) 0 1px,transparent 1px 4px);z-index:3}
+@media(max-width:620px){
+ .ii-nav{position:relative}
+ .ii-hero{height:calc(100svh - 104px);min-height:560px;padding:14px 12px 8px}
+ .ii-hero .rtv-title{font-size:clamp(28px,8vw,42px)}
+ .ii-hero .rtv-subtitle{font-size:11px;max-width:360px}
+ .ii-hero .ii-primary-button{margin-top:8px;padding:10px 18px;font-size:11px}
+ .ii-hero .rtv-stage-wrap{width:100%;margin-top:10px}
+ .ii-hero .rtv-stage{width:100%;max-height:100%;aspect-ratio:1200/896}
+ .rtv-original-title{font-size:clamp(7px,2.6cqi,15px);left:5%;width:43%}
+}
 
 `
