@@ -138,10 +138,10 @@ function playHum(volume = 0.08) {
 }
 
 export function RetroTV({
-  eyebrow = 'TALIZEN MOTION · TV',
+  eyebrow = 'INSIGHT INTELLIGENCE · AI AUTOMATION',
   eyebrowHref = 'https://motion.talizen.com',
-  title = 'Tune in to a template.',
-  subtitle = 'Turn the channel knob. Every channel is a live website template from Motion.',
+  title = 'Intelligence that moves business forward.',
+  subtitle = 'Explore our interactive showcase and AI automation solutions.',
   channels = DEFAULT_CHANNELS,
   tvImage = DEFAULT_TV_IMAGE,
   initialChannel = 0,
@@ -382,11 +382,42 @@ export function RetroTV({
           Click or drag the channel knob · ← → or 1–{count} on the keyboard · volume knob mutes · red button powers off
         </p>
       </section>
+
+      <section className="ii-products" aria-labelledby="ii-products-title">
+        <div className="ii-products-heading">
+          <span className="ii-kicker">INSIGHT INTELLIGENCE · SOLUTIONS</span>
+          <h2 id="ii-products-title">AI Automation Products</h2>
+          <p>Practical automation systems designed to reduce repetitive work and help businesses scale.</p>
+        </div>
+        <div className="ii-product-grid">
+          <article className="ii-product-card"><span className="ii-product-index">01 / STARTER</span><h3>AI Workflow Starter</h3><p>Basic business workflow automation for everyday repetitive tasks.</p><div className="ii-product-price">$99 <small>one-time</small></div></article>
+          <article className="ii-product-card"><span className="ii-product-index">02 / PRO</span><h3>Business Automation Pro</h3><p>Multi-step workflows, app integrations and automated notifications.</p><div className="ii-product-price">$299 <small>one-time</small></div></article>
+          <article className="ii-product-card"><span className="ii-product-index">03 / AI AGENTS</span><h3>AI Agent System</h3><p>Custom AI agents connected to your business processes and tools.</p><div className="ii-product-price">$599 <small>one-time</small></div></article>
+          <article className="ii-product-card ii-product-featured"><span className="ii-product-index">04 / ENTERPRISE</span><h3>Enterprise AI Automation</h3><p>Advanced, tailored automation solutions for complex business needs.</p><div className="ii-product-price">$1,500<small>+ · one-time</small></div></article>
+        </div>
+        <p className="ii-products-note">One-time purchase · Final scope and pricing confirmed after requirements review.</p>
+      </section>
     </main>
   )
 }
 
 const STYLES = `
+.ii-products{max-width:1024px;margin:0 auto;padding:12px 20px 88px;color:#f1ead8}
+.ii-products-heading{max-width:620px;margin:0 auto 28px;text-align:center}
+.ii-kicker{color:#9fd4b8;font:600 10px Inter,sans-serif;letter-spacing:.28em}
+.ii-products-heading h2{margin:12px 0 8px;font:400 clamp(30px,4vw,44px) 'Instrument Serif',Georgia,serif}
+.ii-products-heading p,.ii-product-card p{color:rgba(241,234,216,.65);font-size:13px;line-height:1.65}
+.ii-product-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.ii-product-card{display:flex;flex-direction:column;min-height:210px;padding:22px;border:1px solid rgba(241,234,216,.12);border-radius:16px;background:rgba(241,234,216,.045)}
+.ii-product-featured{border-color:rgba(159,212,184,.5);background:linear-gradient(145deg,rgba(159,212,184,.12),rgba(241,234,216,.035))}
+.ii-product-index{color:#9fd4b8;font:12px 'VT323',monospace;letter-spacing:.12em}
+.ii-product-card h3{margin:18px 0 4px;font:400 23px 'Instrument Serif',Georgia,serif}
+.ii-product-card p{margin:4px 0 18px}
+.ii-product-price{margin-top:auto;font:400 30px 'Instrument Serif',Georgia,serif;color:#f1ead8}
+.ii-product-price small{font:11px Inter,sans-serif;color:rgba(241,234,216,.55)}
+.ii-products-note{margin:18px 0 0;text-align:center;color:rgba(241,234,216,.45);font-size:11px}
+@media(max-width:560px){.ii-product-grid{grid-template-columns:1fr}.ii-product-card{min-height:175px}}
+
 .rtv-page {
   min-height: 100vh;
   background:
