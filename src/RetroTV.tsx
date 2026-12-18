@@ -791,4 +791,39 @@ const STYLES = `
  .rtv-original-title{font-size:clamp(7px,2.6cqi,15px);left:5%;width:43%}
 }
 
+/* Responsive brand treatment for the original TV hero — desktop and mobile */
+.rtv-original-title{
+  left:5.2%;
+  top:29%;
+  width:42%;
+  height:42%;
+  justify-content:flex-start;
+  text-align:left;
+  padding:0 1.5% 0 0;
+  background:linear-gradient(90deg,rgba(2,5,12,.90) 0%,rgba(2,5,12,.62) 72%,rgba(2,5,12,0) 100%);
+  font-size:clamp(9px,2.7cqi,34px);
+  line-height:1.04;
+  letter-spacing:-.055em;
+  text-transform:uppercase;
+}
+@media(min-width:621px){
+  .ii-hero{height:calc(100svh - 66px);min-height:620px}
+  .ii-hero .rtv-stage-wrap{width:min(100%,1280px)}
+}
+@media(max-width:620px){
+  .ii-hero{height:calc(100svh - 104px);min-height:560px}
+  .ii-hero .rtv-stage-wrap{width:100%;padding:0 2px}
+  .rtv-original-title{
+    left:5%;
+    top:30%;
+    width:42%;
+    height:40%;
+    padding-right:1%;
+    font-size:clamp(7px,2.9cqi,17px);
+    line-height:1.02;
+    letter-spacing:-.05em;
+    background:linear-gradient(90deg,rgba(2,5,12,.86) 0%,rgba(2,5,12,.55) 70%,rgba(2,5,12,0) 100%);
+  }
+}
+
 `
